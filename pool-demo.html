@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f5">
+    <title>Pool-Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #173b36;
+        background: #f3f6f5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(100%, 440px);
+        padding: 28px;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: 0 16px 48px rgb(23 59 54 / 9%);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        color: #526761;
+      }
+
+      .actions {
+        display: grid;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      button {
+        min-height: 68px;
+        padding: 16px 20px;
+        border: 0;
+        border-radius: 16px;
+        color: #173b36;
+        font: inherit;
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: transform 120ms ease, box-shadow 120ms ease;
+      }
+
+      button:nth-child(1) {
+        background: #bcefe0;
+      }
+
+      button:nth-child(2) {
+        background: #ffe6a9;
+      }
+
+      button:nth-child(3) {
+        background: #ffd2c4;
+      }
+
+      button:hover,
+      button[aria-pressed="true"] {
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      button:focus-visible {
+        outline: 3px solid #176a59;
+        outline-offset: 3px;
+      }
+
+      #feedback {
+        min-height: 48px;
+        margin: 22px 0 0;
+        font-weight: 650;
+      }
+
+      .note {
+        margin-bottom: 0;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 380px) {
+        main {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pool-Demo</h1>
+      <p>Wähle eine Aktion aus.</p>
+      <div class="actions">
+        <button type="button" aria-pressed="false">Aus Pool genommen</button>
+        <button type="button" aria-pressed="false">In den Pool gegeben</button>
+        <button type="button" aria-pressed="false">In die Wäsche gegeben</button>
+      </div>
+      <p id="feedback" aria-live="polite"></p>
+      <p class="note">Demo: Es wird nichts gespeichert.</p>
+    </main>
+    <script>
+      const buttons = document.querySelectorAll("button");
+      const feedback = document.querySelector("#feedback");
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          feedback.textContent = `Ausgewählt: ${button.textContent}`;
+        });
+      });
+    </script>
+  </body>
+</html>
